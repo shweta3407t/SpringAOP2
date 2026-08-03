@@ -3,9 +3,11 @@ package com.example.SpringAOP2.aspect;
 import com.example.SpringAOP2.customAnnotation.TrackExecutionTime;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
+import org.springframework.stereotype.Component;
 
 import java.sql.SQLException;
 
+@Component
 public class CustomAnnotationAspect {
 
 

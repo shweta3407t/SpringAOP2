@@ -1,14 +1,13 @@
 package com.example.SpringAOP2.entity;
 
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import jdk.jfr.Timestamp;
 
 import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "students")
 public class Student {
 
 
