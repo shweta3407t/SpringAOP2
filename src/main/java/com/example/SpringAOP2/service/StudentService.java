@@ -1,6 +1,7 @@
 package com.example.SpringAOP2.service;
 
 
+ import com.example.SpringAOP2.customAnnotation.TrackExecutionTime;
 import com.example.SpringAOP2.dto.CreateRequestDTO;
 import com.example.SpringAOP2.dto.CreateResponseDTO;
 import com.example.SpringAOP2.entity.Student;
@@ -21,6 +22,7 @@ public class StudentService {
     }
 
 
+    @TrackExecutionTime(warnAfter = 1500 ,operation = "creating student Operation")
     public CreateResponseDTO createStudent(CreateRequestDTO createRequestDTO) {
         String email=createRequestDTO.getEmail();
          boolean exist=checkExistByEmail(email);
@@ -48,6 +50,7 @@ public class StudentService {
     }
 
 
+    @TrackExecutionTime
     public  CreateResponseDTO getAllStudent(){
         Student student= studentRepository
                 .existByDeletedFalse( )
